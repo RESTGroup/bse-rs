@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5 -- 2026-12-31
+
+Bug fix:
+
+- Skip BSE data directory detection when a data directory is explicitly supplied through the API or the CLI `--data-dir` option. The fallback detection (which may scan `PATH` and spawn Python) now runs only when no directory is given.
+
 ## v0.1.4 -- 2026-04-27
 
 Enhancement:
