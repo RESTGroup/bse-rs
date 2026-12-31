@@ -567,7 +567,7 @@ pub fn get_basis(name: &str, args: impl TryInto<BseGetBasisArgs, Error: Into<Bse
 
 /// Internal function for local basis set fetching.
 fn get_basis_local_f(name: &str, args: &BseGetBasisArgs) -> Result<BseBasis, BseError> {
-    let data_dir = args.data_dir.clone().or(get_bse_data_dir());
+    let data_dir = args.data_dir.clone().or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1068,7 +1068,7 @@ pub fn get_all_basis_names(data_dir: Option<String>) -> Vec<String> {
 }
 
 pub fn get_all_basis_names_f(data_dir: Option<String>) -> Result<Vec<String>, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1104,7 +1104,7 @@ pub fn get_families(data_dir: Option<String>) -> Vec<String> {
 }
 
 pub fn get_families_f(data_dir: Option<String>) -> Result<Vec<String>, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1152,7 +1152,7 @@ pub fn lookup_basis_by_role_f(
     role: &str,
     data_dir: Option<String>,
 ) -> Result<Vec<String>, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1263,7 +1263,7 @@ pub fn filter_basis_sets(args: BseFilterArgs) -> HashMap<String, BseRootMetadata
 }
 
 pub fn filter_basis_sets_f(args: BseFilterArgs) -> Result<HashMap<String, BseRootMetadata>, BseError> {
-    let data_dir = args.data_dir.clone().or(get_bse_data_dir());
+    let data_dir = args.data_dir.clone().or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1352,7 +1352,7 @@ pub fn get_reference_data(data_dir: Option<String>) -> HashMap<String, BseRefere
 }
 
 pub fn get_reference_data_f(data_dir: Option<String>) -> Result<HashMap<String, BseReferenceEntry>, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1610,7 +1610,7 @@ pub fn has_basis_notes_f(name: &str, data_dir: Option<String>) -> Result<bool, B
 // Helper functions to construct notes file paths
 
 fn family_notes_path(family: &str, data_dir: Option<String>) -> Result<String, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,
@@ -1630,7 +1630,7 @@ fn family_notes_path(family: &str, data_dir: Option<String>) -> Result<String, B
 }
 
 fn basis_notes_path(name: &str, data_dir: Option<String>) -> Result<String, BseError> {
-    let data_dir = data_dir.or(get_bse_data_dir());
+    let data_dir = data_dir.or_else(get_bse_data_dir);
     if data_dir.is_none() {
         return bse_raise!(
             DataNotFound,

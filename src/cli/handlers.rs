@@ -276,7 +276,7 @@ pub fn handle_get_refs(
 ///
 /// Outputs detailed metadata about a basis set.
 pub fn handle_get_info(basis: String, data_dir: Option<String>) -> Result<String, BseError> {
-    let resolved_data_dir = data_dir.clone().or(get_bse_data_dir());
+    let resolved_data_dir = data_dir.or_else(get_bse_data_dir);
     if resolved_data_dir.is_none() {
         return bse_raise!(ValueError, "No data directory available. Set BSE_DATA_DIR environment variable.");
     }
@@ -345,7 +345,7 @@ pub fn handle_get_notes(basis: String, data_dir: Option<String>) -> Result<Strin
 
 /// Handle the `get-family` subcommand.
 pub fn handle_get_family(basis: String, data_dir: Option<String>) -> Result<String, BseError> {
-    let resolved_data_dir = data_dir.clone().or(get_bse_data_dir());
+    let resolved_data_dir = data_dir.or_else(get_bse_data_dir);
     if resolved_data_dir.is_none() {
         return bse_raise!(ValueError, "No data directory available. Set BSE_DATA_DIR environment variable.");
     }
@@ -362,7 +362,7 @@ pub fn handle_get_family(basis: String, data_dir: Option<String>) -> Result<Stri
 
 /// Handle the `get-versions` subcommand.
 pub fn handle_get_versions(basis: String, data_dir: Option<String>, no_description: bool) -> Result<String, BseError> {
-    let resolved_data_dir = data_dir.clone().or(get_bse_data_dir());
+    let resolved_data_dir = data_dir.or_else(get_bse_data_dir);
     if resolved_data_dir.is_none() {
         return bse_raise!(ValueError, "No data directory available. Set BSE_DATA_DIR environment variable.");
     }
